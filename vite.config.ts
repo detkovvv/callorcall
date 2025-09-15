@@ -1,8 +1,9 @@
-import { defineConfig } from 'vite';
+import path from 'path';
 import react from '@vitejs/plugin-react';
 import checker from 'vite-plugin-checker';
 import stylelint from 'vite-plugin-stylelint';
-import path from 'path';
+import tailwindcss from '@tailwindcss/vite';
+import { defineConfig } from 'vite';
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -13,6 +14,7 @@ export default defineConfig({
             include: ['src/**/*.{css,scss}'],
             exclude: ['node_modules', 'dist'],
         }),
+        tailwindcss(),
     ],
     base: './',
     resolve: {
